@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EcoHuella-Perú | Mis metas ambientales</title>
+  <meta name="description" content="Define tus metas ambientales personales, haz seguimiento de tu progreso semanal y controla tus preferencias de privacidad y accesibilidad.">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="metas">
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido principal</a>
+
+  <!-- Encabezado y menú de navegación compartido (30% Verde oscuro #174B35) -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="EcoHuella-Perú - Ir al inicio">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path>
+            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
+          </svg>
+        </span>
+        <span class="brand-text">EcoHuella-Perú</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navegación principal">
+        <ul class="nav-list">
+          <li><a href="index.html#inicio" class="nav-link">Inicio</a></li>
+          <li><a href="index.html#comparar-opciones" class="nav-link">Movilidad</a></li>
+          <li><a href="calculo.html" class="nav-link">Calcular huella</a></li>
+          <li><a href="metas.html" class="nav-link active" aria-current="page">Mis avances</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <!-- Barra consistente de accesibilidad rápida en las 3 pantallas -->
+    <div class="header-a11y-strip">
+      <div class="container header-a11y-inner">
+        <span class="header-a11y-label">Accesibilidad rápida:</span>
+        <div class="header-a11y-actions" role="group" aria-label="Opciones de lectura y contraste">
+          <button type="button" class="btn-header-a11y" data-global-text-scale aria-label="Cambiar tamaño de texto">
+            Tamaño texto: Normal
+          </button>
+          <button type="button" class="btn-header-a11y" data-global-contrast aria-pressed="false">
+            Alto contraste: Desactivado
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido-principal" class="main-content">
+    <div class="container">
+      <!-- Cabecera de la pantalla + Barra destacada de accesibilidad -->
+      <section class="hero-panel" aria-labelledby="titulo-metas">
+        <div class="hero-header">
+          <div>
+            <span class="badge-sim">Seguimiento personal · Control local en tu navegador</span>
+            <h1 id="titulo-metas" class="page-title">Mis metas ambientales</h1>
+            <p class="page-subtitle">Define tus propios objetivos y haz seguimiento de tu progreso</p>
+          </div>
+
+          <!-- Controles de accesibilidad destacados en esta pantalla -->
+          <div class="accessibility-toolbar" role="region" aria-label="Opciones de accesibilidad visual">
+            <span class="a11y-title">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <path d="M12 8v8"></path>
+                <path d="M8 12h8"></path>
+              </svg>
+              Accesibilidad visual
+            </span>
+            <div class="a11y-controls">
+              <button
+                type="button"
+                id="btn-aumentar-texto"
+                class="btn btn-outline btn-sm"
+                data-global-text-scale
+                aria-label="Cambiar tamaño de texto"
+              >
+                Tamaño texto: Normal
+              </button>
+              <button
+                type="button"
+                id="btn-alto-contraste"
+                class="btn btn-outline btn-sm"
+                data-global-contrast
+                aria-pressed="false"
+              >
+                Alto contraste: Desactivado
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sección 1: Meta actual (Progreso principal) -->
+      <section class="section-block goal-hero-card" aria-labelledby="titulo-meta-actual">
+        <div class="goal-top-row">
+          <div>
+            <span class="badge-sim" id="meta-plazo-badge">Plazo: 3 meses · Meta de reducción: 20%</span>
+            <h2 id="titulo-meta-actual" class="section-title">Meta actual</h2>
+            <p id="meta-descripcion-texto" class="goal-statement">
+              Reducir un <strong>20%</strong> mi huella de carbono en <strong>tres meses</strong> mediante hábitos sostenibles en el campus y en casa.
+            </p>
+          </div>
+
+          <div class="goal-actions-top">
+            <button
+              type="button"
+              id="btn-toggle-editar-meta"
+              class="btn btn-outline"
+              aria-expanded="false"
+              aria-controls="panel-editar-meta-principal"
+            >
+              Modificar meta principal
+            </button>
+          </div>
+        </div>
+
+        <!-- Panel desplegable para modificar la meta principal -->
+        <form id="panel-editar-meta-principal" class="edit-main-goal-box" hidden>
+          <div class="edit-goal-grid">
+            <div class="form-group">
+              <label for="input-meta-titulo" class="form-label">Descripción de tu meta principal</label>
+              <input
+                type="text"
+                id="input-meta-titulo"
+                class="form-input"
+                value="Reducir un 20% mi huella de carbono en tres meses"
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="select-meta-porcentaje" class="form-label">Objetivo de reducción (%)</label>
+              <select id="select-meta-porcentaje" class="form-select">
+                <option value="10">10% de reducción</option>
+                <option value="15">15% de reducción</option>
+                <option value="20" selected>20% de reducción</option>
+                <option value="30">30% de reducción</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="select-meta-plazo" class="form-label">Plazo estimado</label>
+              <select id="select-meta-plazo" class="form-select">
+                <option value="1 mes">1 mes</option>
+                <option value="2 meses">2 meses</option>
+                <option value="3 meses" selected>3 meses (1 trimestre)</option>
+                <option value="4 meses">4 meses (ciclo académico)</option>
+              </select>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Guardar meta</button>
+            </div>
+          </div>
+        </form>
+
+        <!-- Barra de progreso y porcentaje de avance -->
+        <div class="goal-progress-container">
+          <div class="goal-progress-header">
+            <span class="progress-label">Progreso acumulado hacia tu objetivo</span>
+            <strong id="meta-porcentaje-avance" class="progress-percentage">25% completado</strong>
+          </div>
+
+          <div
+            class="goal-progress-track"
+            role="progressbar"
+            id="meta-progressbar"
+            aria-labelledby="titulo-meta-actual"
+            aria-valuenow="25"
+            aria-valuemin="0"
+            aria-valuemax="100"
+          >
+            <div id="meta-progress-fill" class="goal-progress-fill" style="width: 25%;"></div>
+          </div>
+
+          <div class="goal-stats-strip" aria-live="polite">
+            <div class="stat-mini">
+              <span class="stat-mini-label">Acciones cumplidas</span>
+              <strong id="stat-acciones-cumplidas">1 de 5</strong>
+            </div>
+            <div class="stat-mini">
+              <span class="stat-mini-label">Trayectos registrados (Movilidad)</span>
+              <strong id="stat-viajes-registrados">0 viajes</strong>
+            </div>
+            <div class="stat-mini">
+              <span class="stat-mini-label">Última huella calculada</span>
+              <strong id="stat-huella-vinculada">Sin diagnóstico aún</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sección 2: Dos columnas principales (Recomendaciones IA + Mis metas personales) -->
+      <div class="dashboard-split metas-main-grid">
+        <!-- Columna izquierda: Recomendaciones para ti (IA) -->
+        <section class="panel-card ai-panel" aria-labelledby="titulo-recomendaciones-ia">
+          <div class="panel-header">
+            <div>
+              <h2 id="titulo-recomendaciones-ia" class="panel-title">Recomendaciones para ti (IA)</h2>
+              <p class="section-desc">Acepta, modifica o rechaza cada sugerencia según tu rutina.</p>
+            </div>
+            <span class="badge-ai">Simulación interactiva</span>
+          </div>
+
+          <div class="ai-filter-row">
+            <label for="select-enfoque-metas" class="form-label-sm">Enfoque de sugerencias simuladas:</label>
+            <select id="select-enfoque-metas" class="form-select-sm">
+              <option value="integral">Equilibrado (Movilidad, Plásticos y Energía)</option>
+              <option value="campus">Vida en el campus universitario</option>
+              <option value="hogar">Hábitos de estudio en casa</option>
+            </select>
+          </div>
+
+          <div id="barra-restaurar-recs" class="dismissed-restore-bar" hidden>
+            <span id="texto-recs-descartadas">1 recomendación rechazada.</span>
+            <button type="button" id="btn-restaurar-recs" class="btn btn-ghost btn-sm">
+              Restaurar sugerencias
+            </button>
+          </div>
+
+          <ul id="lista-recomendaciones-ia" class="checklist-cards" aria-label="Lista de recomendaciones sugeridas por simulación de IA">
+            <!-- Renderizado dinámicamente por js/app.js -->
+          </ul>
+
+          <p class="ai-autonomy-note">
+            <strong>Tú decides tus prioridades:</strong> Estas sugerencias son una simulación local sin servicios externos. Puedes marcarlas como cumplidas, adaptarlas en tus metas personales o rechazarlas.
+          </p>
+        </section>
+
+        <!-- Columna derecha: Crear o modificar metas personales -->
+        <section class="panel-card" aria-labelledby="titulo-metas-personales">
+          <div class="panel-header">
+            <div>
+              <h2 id="titulo-metas-personales" class="panel-title">Mis metas personales y prioridades</h2>
+              <p class="section-desc">Añade los hábitos que deseas mejorar y clasifícalos por prioridad o estado.</p>
+            </div>
+          </div>
+
+          <!-- Formulario para crear o adaptar una meta personal -->
+          <form id="form-nueva-meta" class="new-goal-form">
+            <div class="form-group">
+              <label for="input-habito-personal" class="form-label">Nuevo hábito o meta personal</label>
+              <input
+                type="text"
+                id="input-habito-personal"
+                class="form-input"
+                placeholder="Ej. Llevar mi tomatodo todos los días a clases"
+                required
+              >
+            </div>
+
+            <div class="new-goal-row">
+              <div class="form-group">
+                <label for="select-habito-categoria" class="form-label">Categoría</label>
+                <select id="select-habito-categoria" class="form-select">
+                  <option value="Movilidad">Movilidad</option>
+                  <option value="Plásticos y residuos">Plásticos y residuos</option>
+                  <option value="Energía">Energía</option>
+                  <option value="Alimentación">Alimentación</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="select-habito-prioridad" class="form-label">Prioridad</label>
+                <select id="select-habito-prioridad" class="form-select">
+                  <option value="alta">Alta</option>
+                  <option value="media" selected>Media</option>
+                  <option value="baja">Baja</option>
+                </select>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Agregar meta</button>
+              </div>
+            </div>
+            <p id="feedback-meta-personal" class="feedback-inline" role="status" aria-live="polite"></p>
+          </form>
+
+          <!-- Lista de metas personales creadas por el usuario con filtro múltiple -->
+          <div class="personal-goals-wrapper">
+            <div class="goals-list-header">
+              <h3 class="sub-section-heading" style="margin:0;">Tus hábitos activos</h3>
+              <div class="filter-inline-box">
+                <label for="select-filtro-metas" class="form-label-sm">Ver:</label>
+                <select id="select-filtro-metas" class="form-select-sm">
+                  <option value="todas">Todas</option>
+                  <option value="alta">Prioridad Alta</option>
+                  <option value="pendientes">Pendientes</option>
+                  <option value="cumplidas">Cumplidas</option>
+                </select>
+              </div>
+            </div>
+
+            <ul id="lista-metas-personales" class="personal-goals-list" aria-label="Lista de metas personales">
+              <!-- Renderizado dinámicamente por js/app.js -->
+            </ul>
+          </div>
+        </section>
+      </div>
+
+      <!-- Sección 3: Privacidad y control de datos -->
+      <section class="section-block privacy-section" aria-labelledby="titulo-privacidad">
+        <div class="section-header-row">
+          <div>
+            <span class="badge-sim">Transparencia y autonomía del usuario</span>
+            <h2 id="titulo-privacidad" class="section-title">Privacidad</h2>
+            <p class="section-desc">Conoce exactamente cómo funciona tu información en EcoHuella-Perú y decide qué deseas conservar o compartir.</p>
+          </div>
+        </div>
+
+        <!-- 3 tarjetas explicativas: Qué registra, Para qué se usa, Quién accede -->
+        <div class="options-grid privacy-info-grid">
+          <article class="privacy-info-card">
+            <h3>1. ¿Qué información registra la plataforma?</h3>
+            <p>
+              Únicamente los datos que tú ingresas de forma voluntaria: rutas simuladas (origen, destino y modo elegido), respuestas del cuestionario de huella de carbono, metas personales y tus ajustes de accesibilidad.
+            </p>
+          </article>
+
+          <article class="privacy-info-card">
+            <h3>2. ¿Para qué se utiliza?</h3>
+            <p>
+              Se utiliza exclusivamente para calcular tus estimaciones educativas de CO₂, mostrar el porcentaje de avance hacia tus metas y mantener tus preferencias visuales mientras navegas entre pantallas.
+            </p>
+          </article>
+
+          <article class="privacy-info-card">
+            <h3>3. ¿Quién puede acceder a ella?</h3>
+            <p>
+              <strong>Solo tú.</strong> Toda la información se almacena localmente en tu propio navegador (<code>localStorage</code>). EcoHuella-Perú no envía datos personales a servidores externos, terceros ni autoridades académicas.
+            </p>
+          </article>
+        </div>
+
+        <!-- Panel de controles de privacidad del usuario -->
+        <div class="privacy-controls-box">
+          <h3 class="sub-section-heading">Tus preferencias de privacidad y uso de datos</h3>
+
+          <div class="privacy-toggles-list">
+            <label class="privacy-option-row" for="priv-guardar-local">
+              <input type="checkbox" id="priv-guardar-local" checked>
+              <div>
+                <strong>Guardar mi progreso localmente en este navegador</strong>
+                <span>Permite conservar tus rutas, diagnósticos y metas al cerrar o recargar la página.</span>
+              </div>
+            </label>
+
+            <label class="privacy-option-row" for="priv-personalizar-ia">
+              <input type="checkbox" id="priv-personalizar-ia" checked>
+              <div>
+                <strong>Permitir que la simulación de IA adapte sugerencias con mis datos</strong>
+                <span>Usa tus elecciones de movilidad y cálculo local para priorizar recomendaciones relevantes.</span>
+              </div>
+            </label>
+
+            <label class="privacy-option-row" for="priv-compartir-campus">
+              <input type="checkbox" id="priv-compartir-campus">
+              <div>
+                <strong>Compartir estadísticas anónimas agregadas para reportes ambientales universitarios (Simulación)</strong>
+                <span>Opcional y desactivado por defecto. Nunca incluye tu nombre ni ubicaciones exactas.</span>
+              </div>
+            </label>
+          </div>
+
+          <div class="toolbar-actions">
+            <button type="button" id="btn-guardar-privacidad" class="btn btn-primary">
+              Guardar preferencias de privacidad
+            </button>
+            <button type="button" id="btn-borrar-datos-locales" class="btn btn-outline">
+              Borrar todos mis datos locales
+            </button>
+            <span id="feedback-privacidad" class="feedback-inline" role="status" aria-live="polite"></span>
+          </div>
+
+          <!-- Confirmación accesible de dos pasos para prevención de errores -->
+          <div id="confirmacion-borrado-box" class="confirm-delete-box" hidden role="alertdialog" aria-labelledby="titulo-confirmar-borrado">
+            <p id="titulo-confirmar-borrado" class="confirm-delete-text">
+              <strong>¿Confirmas que deseas eliminar todos tus datos locales?</strong> Se restablecerán tus rutas guardadas, diagnósticos, metas personales y preferencias.
+            </p>
+            <div class="confirm-delete-actions">
+              <button type="button" id="btn-confirmar-borrado" class="btn btn-secondary btn-sm">
+                Sí, borrar todo
+              </button>
+              <button type="button" id="btn-cancelar-borrado" class="btn btn-outline btn-sm">
+                Cancelar
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>EcoHuella-Perú</strong> · Comunidad universitaria sostenible</p>
+      <p class="footer-note">Aviso: Las recomendaciones de IA y estadísticas de progreso son simulaciones educativas almacenadas únicamente en tu navegador.</p>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EcoHuella-Perú | Calcula tu huella de carbono</title>
+  <meta name="description" content="Calcula la huella de carbono de tus actividades cotidianas en transporte, energía y alimentación, y descubre alternativas ajustadas a tu presupuesto.">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="calculo">
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido principal</a>
+
+  <!-- Encabezado y menú de navegación compartido (30% Verde oscuro #174B35) -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="EcoHuella-Perú - Ir al inicio">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path>
+            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
+          </svg>
+        </span>
+        <span class="brand-text">EcoHuella-Perú</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navegación principal">
+        <ul class="nav-list">
+          <li><a href="index.html#inicio" class="nav-link">Inicio</a></li>
+          <li><a href="index.html#comparar-opciones" class="nav-link">Movilidad</a></li>
+          <li><a href="calculo.html" class="nav-link active" aria-current="page">Calcular huella</a></li>
+          <li><a href="metas.html" class="nav-link">Mis avances</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <!-- Barra consistente de accesibilidad rápida en las 3 pantallas -->
+    <div class="header-a11y-strip">
+      <div class="container header-a11y-inner">
+        <span class="header-a11y-label">Accesibilidad rápida:</span>
+        <div class="header-a11y-actions" role="group" aria-label="Opciones de lectura y contraste">
+          <button type="button" class="btn-header-a11y" data-global-text-scale aria-label="Cambiar tamaño de texto">
+            Tamaño texto: Normal
+          </button>
+          <button type="button" class="btn-header-a11y" data-global-contrast aria-pressed="false">
+            Alto contraste: Desactivado
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido-principal" class="main-content">
+    <div class="container">
+      <!-- Cabecera de la pantalla -->
+      <section class="hero-panel" aria-labelledby="titulo-calculo">
+        <div class="hero-header">
+          <div>
+            <span class="badge-sim">Diagnóstico personal · Simulación educativa local</span>
+            <h1 id="titulo-calculo" class="page-title">Calcula tu huella de carbono</h1>
+            <p class="page-subtitle">
+              Ingresa tus hábitos semanales en transporte, consumo de energía y alimentación, junto con tu presupuesto disponible, para estimar tus emisiones de CO₂ y recibir recomendaciones viables para tu economía.
+            </p>
+          </div>
+          <div class="route-distance-pill">
+            <span class="distance-label">Promedio referencial universitario:</span>
+            <strong class="distance-value">28.5 kg CO₂e / sem</strong>
+          </div>
+        </div>
+      </section>
+
+      <!-- Formulario de hábitos en 3 secciones + Presupuesto -->
+      <section id="seccion-formulario" class="section-block" aria-labelledby="titulo-cuestionario">
+        <div class="section-header-row">
+          <div>
+            <h2 id="titulo-cuestionario" class="section-title">Tus hábitos cotidianos</h2>
+            <p class="section-desc">Completa cada bloque con valores aproximados. Puedes modificar tus respuestas y volver a calcular las veces que necesites.</p>
+          </div>
+          <button type="button" id="btn-sincronizar-movilidad" class="btn btn-ghost">
+            Importar datos de Movilidad
+          </button>
+        </div>
+
+        <form id="form-huella" class="calc-form" novalidate>
+          <div class="form-sections-grid">
+            <!-- Sección 1: Transporte -->
+            <fieldset class="habit-fieldset">
+              <legend class="fieldset-legend">
+                <span class="legend-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="18.5" cy="17.5" r="3.5"></circle>
+                    <circle cx="5.5" cy="17.5" r="3.5"></circle>
+                    <path d="M12 17.5V14l-3-3 4-3 2 3h2"></path>
+                  </svg>
+                </span>
+                1. Transporte
+              </legend>
+
+              <div class="form-group">
+                <label for="calc-transporte-modo" class="form-label">Medio de transporte principal</label>
+                <select id="calc-transporte-modo" name="transporteModo" class="form-select">
+                  <option value="bicicleta">Bicicleta o caminata (cero emisiones)</option>
+                  <option value="bus" selected>Bus urbano, corredor o Metropolitano</option>
+                  <option value="carpooling">Auto compartido (2 o más personas)</option>
+                  <option value="auto">Auto particular o taxi individual</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="calc-transporte-dias" class="form-label">Días de traslado por semana</label>
+                <select id="calc-transporte-dias" name="transporteDias" class="form-select">
+                  <option value="2">2 días a la semana</option>
+                  <option value="3">3 días a la semana</option>
+                  <option value="4">4 días a la semana</option>
+                  <option value="5" selected>5 días a la semana (lunes a viernes)</option>
+                  <option value="6">6 días a la semana</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="calc-transporte-km" class="form-label">Distancia diaria ida y vuelta (km)</label>
+                <input
+                  type="number"
+                  id="calc-transporte-km"
+                  name="transporteKm"
+                  class="form-input"
+                  value="17"
+                  min="1"
+                  max="120"
+                  step="0.5"
+                >
+                <span class="field-hint">Ejemplo: 8.5 km de ida + 8.5 km de vuelta = 17 km (máx. 120 km).</span>
+              </div>
+            </fieldset>
+
+            <!-- Sección 2: Consumo de energía -->
+            <fieldset class="habit-fieldset">
+              <legend class="fieldset-legend">
+                <span class="legend-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"></path>
+                  </svg>
+                </span>
+                2. Consumo de energía
+              </legend>
+
+              <div class="form-group">
+                <label for="calc-energia-equipos" class="form-label">Uso diario de laptop, PC y pantallas</label>
+                <select id="calc-energia-equipos" name="energiaEquipos" class="form-select">
+                  <option value="bajo">Bajo (1 a 3 horas al día)</option>
+                  <option value="moderado" selected>Moderado (4 a 6 horas al día)</option>
+                  <option value="intensivo">Intensivo (7 o más horas al día)</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="calc-energia-habitos" class="form-label">Hábitos eléctricos en casa o residencia</label>
+                <select id="calc-energia-habitos" name="energiaHabitos" class="form-select">
+                  <option value="eficiente">Eficiente (focos LED y desconecto cargadores)</option>
+                  <option value="estandar" selected>Estándar (algunos equipos quedan en espera)</option>
+                  <option value="alto">Alto consumo (terma eléctrica o equipos siempre conectados)</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="calc-energia-luz" class="form-label">Horas diarias de iluminación artificial</label>
+                <input
+                  type="number"
+                  id="calc-energia-luz"
+                  name="energiaLuz"
+                  class="form-input"
+                  value="4"
+                  min="0"
+                  max="24"
+                  step="1"
+                >
+                <span class="field-hint">Horas encendidas en tu cuarto o espacio de estudio (0 a 24 h).</span>
+              </div>
+            </fieldset>
+
+            <!-- Sección 3: Alimentación -->
+            <fieldset class="habit-fieldset">
+              <legend class="fieldset-legend">
+                <span class="legend-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"></path>
+                    <path d="M7 2v20"></path>
+                    <path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"></path>
+                  </svg>
+                </span>
+                3. Alimentación
+              </legend>
+
+              <div class="form-group">
+                <label for="calc-alimentacion-carne" class="form-label">Consumo semanal de carnes rojas</label>
+                <select id="calc-alimentacion-carne" name="alimentacionCarne" class="form-select">
+                  <option value="ninguno">Ninguno (dieta vegetariana o basada en plantas)</option>
+                  <option value="bajo">1 a 2 veces por semana</option>
+                  <option value="medio" selected>3 a 4 veces por semana</option>
+                  <option value="alto">5 o más veces por semana</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="calc-alimentacion-tipo" class="form-label">Tipo de comidas y compras habituales</label>
+                <select id="calc-alimentacion-tipo" name="alimentacionTipo" class="form-select">
+                  <option value="fresca">Comida casera con productos frescos locales</option>
+                  <option value="mixta" selected>Mixta (menú universitario y algunos snacks)</option>
+                  <option value="procesada">Frecuente en ultraprocesados y delivery</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="calc-alimentacion-envases" class="form-label">Uso de botella y táper reutilizable</label>
+                <select id="calc-alimentacion-envases" name="alimentacionEnvases" class="form-select">
+                  <option value="siempre">Siempre llevo mi tomatodo y táper</option>
+                  <option value="aveces" selected>A veces compro bebidas o menú descartable</option>
+                  <option value="nunca">Casi siempre uso envases y botellas descartables</option>
+                </select>
+              </div>
+            </fieldset>
+          </div>
+
+          <!-- Barra de presupuesto disponible y botón principal -->
+          <div class="budget-action-bar">
+            <div class="budget-input-block">
+              <label for="calc-presupuesto" class="form-label">Presupuesto semanal disponible para mejoras sostenibles (S/)</label>
+              <div class="budget-field-row">
+                <span class="currency-prefix" aria-hidden="true">S/</span>
+                <input
+                  type="number"
+                  id="calc-presupuesto"
+                  name="presupuesto"
+                  class="form-input budget-number-input"
+                  value="30"
+                  min="0"
+                  max="1000"
+                  step="5"
+                >
+                <span class="field-hint">Las alternativas evaluarán si cuestan igual o menos que este monto.</span>
+              </div>
+              <p id="feedback-validacion-calculo" class="validation-notice" role="status" aria-live="polite" hidden></p>
+            </div>
+
+            <div class="budget-buttons">
+              <button type="button" id="btn-reiniciar-calculo" class="btn btn-outline">
+                Restablecer valores
+              </button>
+              <button type="submit" class="btn btn-primary btn-lg">
+                Calcular mi huella
+              </button>
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <!-- Resultados del cálculo (se muestra tras presionar "Calcular mi huella") -->
+      <section id="seccion-resultados" class="results-wrapper" hidden aria-labelledby="titulo-resultados">
+        <div class="section-header-row">
+          <div>
+            <span class="badge-sim">Resultado actualizado</span>
+            <h2 id="titulo-resultados" class="section-title">Tu huella de carbono estimada</h2>
+          </div>
+          <button type="button" id="btn-editar-respuestas" class="btn btn-outline">
+            Modificar respuestas
+          </button>
+        </div>
+
+        <!-- Fila superior: Gráfico de resultados (izquierda) + Asistente EcoHuella IA (derecha) -->
+        <div class="dashboard-split results-top-grid">
+          <!-- Panel de Resultados y Gráficos sencillos -->
+          <article class="panel-card" aria-labelledby="subtitulo-resumen-co2">
+            <div class="panel-header">
+              <h3 id="subtitulo-resumen-co2" class="panel-title">Desglose estimado en CO₂e</h3>
+              <span id="badge-nivel-huella" class="pill-mode">Nivel: Moderado</span>
+            </div>
+
+            <div class="impact-callout">
+              <p class="impact-kicker">Emisiones semanales totales estimadas</p>
+              <div class="impact-numbers">
+                <strong id="resultado-total-semanal" class="impact-big">0.00 kg CO₂e / semana</strong>
+                <span id="resultado-comparacion-promedio" class="impact-percent">Comparando...</span>
+              </div>
+              <p id="resultado-proyeccion-mensual" class="impact-text">
+                Equivale aproximadamente a <strong>0.0 kg CO₂e al mes</strong>.
+              </p>
+            </div>
+
+            <!-- Gráfico 1: Barra segmentada de participación por rubro -->
+            <div class="chart-block">
+              <h4 class="chart-subtitle">Distribución porcentual de tu huella</h4>
+              <div class="stacked-bar" role="img" aria-label="Gráfico de distribución entre transporte, energía y alimentación">
+                <div id="seg-transporte" class="stacked-seg seg-transporte" style="width: 34%;" title="Transporte"></div>
+                <div id="seg-energia" class="stacked-seg seg-energia" style="width: 33%;" title="Energía"></div>
+                <div id="seg-alimentacion" class="stacked-seg seg-alimentacion" style="width: 33%;" title="Alimentación"></div>
+              </div>
+              <div class="chart-legend">
+                <span><i class="legend-dot dot-transporte" aria-hidden="true"></i> Transporte (<strong id="pct-transporte">0%</strong>)</span>
+                <span><i class="legend-dot dot-energia" aria-hidden="true"></i> Energía (<strong id="pct-energia">0%</strong>)</span>
+                <span><i class="legend-dot dot-alimentacion" aria-hidden="true"></i> Alimentación (<strong id="pct-alimentacion">0%</strong>)</span>
+              </div>
+            </div>
+
+            <!-- Gráfico 2: Barras horizontales por categoría -->
+            <div class="visual-bars" aria-label="Emisiones semanales detalladas por categoría">
+              <div class="bar-item">
+                <div class="bar-label-row">
+                  <span>Transporte</span>
+                  <span id="val-cat-transporte">0.00 kg CO₂e</span>
+                </div>
+                <div class="bar-track">
+                  <div class="bar-fill bar-fill-dark" id="bar-cat-transporte" style="width: 40%;"></div>
+                </div>
+              </div>
+
+              <div class="bar-item">
+                <div class="bar-label-row">
+                  <span>Consumo de energía</span>
+                  <span id="val-cat-energia">0.00 kg CO₂e</span>
+                </div>
+                <div class="bar-track">
+                  <div class="bar-fill bar-fill-green" id="bar-cat-energia" style="width: 30%;"></div>
+                </div>
+              </div>
+
+              <div class="bar-item">
+                <div class="bar-label-row">
+                  <span>Alimentación</span>
+                  <span id="val-cat-alimentacion">0.00 kg CO₂e</span>
+                </div>
+                <div class="bar-track">
+                  <div class="bar-fill bar-fill-lime" id="bar-cat-alimentacion" style="width: 50%;"></div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Panel Asistente EcoHuella (IA) -->
+          <aside class="panel-card ai-panel" aria-labelledby="titulo-asistente-ia">
+            <div class="panel-header">
+              <h3 id="titulo-asistente-ia" class="panel-title">Asistente EcoHuella (IA)</h3>
+              <span class="badge-ai">Simulación interactiva</span>
+            </div>
+
+            <!-- Navegación paso a paso del asistente -->
+            <div class="assistant-steps" role="tablist" aria-label="Modos de orientación del asistente">
+              <button
+                type="button"
+                class="step-tab is-active"
+                role="tab"
+                aria-selected="true"
+                data-assistant-step="guia"
+              >
+                1. Guía paso a paso
+              </button>
+              <button
+                type="button"
+                class="step-tab"
+                role="tab"
+                aria-selected="false"
+                data-assistant-step="explicacion"
+              >
+                2. Explicar resultados
+              </button>
+              <button
+                type="button"
+                class="step-tab"
+                role="tab"
+                aria-selected="false"
+                data-assistant-step="terminos"
+              >
+                3. Aclarar términos
+              </button>
+            </div>
+
+            <!-- Contenido dinámico del asistente -->
+            <div class="ai-message-box" aria-live="polite">
+              <h4 id="asistente-titulo" class="ai-headline">Paso 1: Identifica tu mayor fuente de emisiones</h4>
+              <div id="asistente-cuerpo" class="ai-body">
+                <!-- Generado dinámicamente por js/app.js -->
+              </div>
+
+              <!-- Selector interactivo de términos difíciles (visible siempre como apoyo rápido) -->
+              <div class="glossary-box">
+                <p class="glossary-label">¿Algún término no queda claro? Pulsa para explicarlo:</p>
+                <div class="glossary-chips" role="group" aria-label="Glosario de términos ambientales">
+                  <button type="button" class="chip-term is-active" data-term="co2e">kg CO₂e</button>
+                  <button type="button" class="chip-term" data-term="huella">Huella de carbono</button>
+                  <button type="button" class="chip-term" data-term="factor">Factor de emisión</button>
+                  <button type="button" class="chip-term" data-term="fantasma">Consumo fantasma</button>
+                </div>
+                <p id="glosario-definicion" class="glossary-definition">
+                  <strong>kg CO₂e (kilogramos de dióxido de carbono equivalente):</strong> Es la unidad estándar para medir el impacto climático de distintos gases de efecto invernadero expresados como si fueran CO₂.
+                </p>
+              </div>
+            </div>
+
+            <p class="ai-autonomy-note">
+              <strong>Simulación educativa local:</strong> Este asistente orienta tus decisiones sin conectarse a servicios externos y respeta tu presupuesto de <strong id="asistente-presupuesto-ref">S/ 30.00</strong>.
+            </p>
+          </aside>
+        </div>
+
+        <!-- Sección: Comparación de alternativas -->
+        <section class="section-block alternatives-section" aria-labelledby="titulo-alternativas">
+          <div class="section-header-row">
+            <div>
+              <h3 id="titulo-alternativas" class="section-title">Comparación de alternativas</h3>
+              <p class="section-desc">
+                Acepta o rechaza libremente las sugerencias evaluadas frente a tu presupuesto de <strong id="texto-presupuesto-usuario">S/ 30.00 / semana</strong>.
+              </p>
+            </div>
+
+            <div class="alternatives-controls-group">
+              <div class="filter-inline-box">
+                <label for="select-filtro-alternativas" class="form-label-sm">Filtrar por criterio:</label>
+                <select id="select-filtro-alternativas" class="form-select-sm">
+                  <option value="todas">Todas las alternativas</option>
+                  <option value="viables">Dentro de mi presupuesto</option>
+                  <option value="sin-costo">Sin costo adicional (S/ 0)</option>
+                </select>
+              </div>
+
+              <div class="potential-summary-pill" aria-live="polite">
+                <span>Ahorro viable:</span>
+                <strong id="ahorro-total-viable">-0.00 kg CO₂e / sem</strong>
+              </div>
+            </div>
+          </div>
+
+          <div id="barra-restaurar-alternativas" class="dismissed-restore-bar" hidden>
+            <span id="texto-alternativas-descartadas">Has rechazado 1 sugerencia.</span>
+            <button type="button" id="btn-restaurar-alternativas" class="btn btn-ghost btn-sm">
+              Restaurar sugerencias rechazadas
+            </button>
+          </div>
+
+          <div id="grid-alternativas" class="options-grid alternatives-grid">
+            <!-- Tarjetas generadas dinámicamente por js/app.js -->
+          </div>
+
+          <div class="toolbar-actions">
+            <button type="button" id="btn-guardar-calculo" class="btn btn-primary">
+              Guardar diagnóstico en Mis avances
+            </button>
+            <a href="metas.html" class="btn btn-outline">Continuar a Mis avances →</a>
+            <span id="feedback-calculo" class="feedback-inline" role="status" aria-live="polite"></span>
+          </div>
+        </section>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>EcoHuella-Perú</strong> · Comunidad universitaria sostenible</p>
+      <p class="footer-note">Aviso: Los factores de emisión, comparaciones de presupuesto y respuestas del asistente son simulaciones educativas locales.</p>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
